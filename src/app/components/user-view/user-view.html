@@ -1,0 +1,11 @@
+<div class="container mx-auto">
+  <div class="flex flex-row justify-between my-4">
+    <h1 class="text-3xl font-bold">Users</h1>
+    <a routerLink="/add-user" class="btn">Add User</a>
+  </div>
+  <div class="grid grid-cols-12 mx-auto">
+    @for (u of users(); track u.id) {
+      <app-user-card class="sm:col-span-12 lg:col-span-4" [user]="u"></app-user-card>
+    }
+  </div>
+</div>
