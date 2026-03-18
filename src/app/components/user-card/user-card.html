@@ -1,0 +1,79 @@
+<section class="card bg-base-100 mx-auto mt-8 w-96 shadow-sm" aria-label="User information card">
+	<figure class="px-10 pt-10">
+		<img
+			src="{{ user.image == '' ? defaultImage : user.image }}"
+			alt="User profile"
+			class="rounded-xl"
+		/>
+	</figure>
+
+	<div class="card-body items-center text-center">
+		<h2 class="card-title">{{ user.firstName }} {{ user.lastName }}</h2>
+		<p class="text-base-content/70">{{ user.email }}</p>
+		<p class="text-base-content/70">Age: {{ user.age }}</p>
+
+		<div class="card-actions mt-2" aria-label="User actions">
+			<button type="button" class="btn btn-info btn-sm" (click)="openModal()">View</button>
+			<a [routerLink]="['/edit-user', user.id]" class="btn btn-warning btn-sm">Edit</a>
+			<button (click)="deleteUser()" type="button" class="btn btn-error btn-sm">Delete</button>
+		</div>
+	</div>
+</section>
+
+<dialog #userModal class="modal">
+	<div class="modal-box w-11/12 max-w-2xl">
+		<h3 class="text-lg font-bold mb-4">User Details</h3>
+		<div class="space-y-4">
+			<div class="flex justify-center mb-6">
+				<img
+					src="{{ user.image == '' ? defaultImage : user.image }}"
+					alt="User profile"
+					class="rounded-full w-24 h-24 object-cover"
+				/>
+			</div>
+			<div class="grid grid-cols-2 gap-4">
+				<div>
+					<label class="font-semibold">First Name:</label>
+					<p class="text-gray-600">{{ user.firstName }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">Last Name:</label>
+					<p class="text-gray-600">{{ user.lastName }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">Username:</label>
+					<p class="text-gray-600">{{ user.username }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">Email:</label>
+					<p class="text-gray-600">{{ user.email }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">Age:</label>
+					<p class="text-gray-600">{{ user.age }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">Gender:</label>
+					<p class="text-gray-600">{{ user.gender }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">Phone:</label>
+					<p class="text-gray-600">{{ user.phone }}</p>
+				</div>
+				<div>
+					<label class="font-semibold">University:</label>
+					<p class="text-gray-600">{{ user.university }}</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="modal-action mt-6">
+			<form method="dialog">
+				<button class="btn">Close</button>
+			</form>
+		</div>
+	</div>
+	<form method="dialog" class="modal-backdrop">
+		<button>close</button>
+	</form>
+</dialog>
