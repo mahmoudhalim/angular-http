@@ -1,0 +1,81 @@
+<div class="mx-auto container">
+  @if (showSuccess()) {
+    <div class="alert alert-success mx-auto my-4 w-xs shadow-lg">
+      <div class="flex items-center justify-between">
+        <span>✓ User updated successfully!</span>
+        <button type="button" class="btn btn-sm btn-ghost" (click)="showSuccess.set(false)">✕</button>
+      </div>
+    </div>
+  }
+
+  <form
+    class="mx-auto my-10 fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4"
+    [formGroup]="userForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <legend class="fieldset-legend">Edit User</legend>
+
+    <label class="label">Username</label>
+    <input type="text" class="input" placeholder="Username" formControlName="username" />
+    @if (userForm.get('username')?.invalid && userForm.get('username')?.touched) {
+      <span class="text-error text-sm">Username is required and must contain only alphanumeric characters</span>
+    }
+
+    <label class="label">Password</label>
+    <input type="password" class="input" placeholder="Password" formControlName="password" />
+    @if (userForm.get('password')?.invalid && userForm.get('password')?.touched) {
+      <span class="text-error text-sm">Password must be at least 8 characters with uppercase, lowercase, number and special character</span>
+    }
+
+    <label class="label">First Name</label>
+    <input type="text" class="input" placeholder="First Name" formControlName="firstName" />
+    @if (userForm.get('firstName')?.invalid && userForm.get('firstName')?.touched) {
+      <span class="text-error text-sm">First name is required</span>
+    }
+
+    <label class="label">Last Name</label>
+    <input type="text" class="input" placeholder="Last Name" formControlName="lastName" />
+    @if (userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched) {
+      <span class="text-error text-sm">Last name is required</span>
+    }
+
+    <label class="label">Email</label>
+    <input type="email" class="input" placeholder="Email" formControlName="email" />
+    @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
+      <span class="text-error text-sm">Please enter a valid email address</span>
+    }
+
+    <label class="label">Age</label>
+    <input type="number" class="input" placeholder="Age" formControlName="age" />
+    @if (userForm.get('age')?.invalid && userForm.get('age')?.touched) {
+      <span class="text-error text-sm">Age is required and must be at least 18</span>
+    }
+
+    <label class="label">Gender</label>
+    <select class="select" formControlName="gender">
+      <option value="">Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+    @if (userForm.get('gender')?.invalid && userForm.get('gender')?.touched) {
+      <span class="text-error text-sm">Please select a gender</span>
+    }
+
+    <label class="label">Phone</label>
+    <input type="tel" class="input" placeholder="Phone" formControlName="phone" />
+    @if (userForm.get('phone')?.invalid && userForm.get('phone')?.touched) {
+      <span class="text-error text-sm">Phone must be 11 digits</span>
+    }
+
+    <label class="label">Profile Image</label>
+    <input type="file" class="file-input" accept="image/*" (change)="onImageSelected($event)" />
+
+    <label class="label">University</label>
+    <input type="text" class="input" placeholder="University" formControlName="university" />
+
+    <div class="flex gap-4 mt-4">
+      <button type="submit" class="btn btn-primary flex-1">Update User</button>
+      <button type="button" class="btn btn-ghost flex-1" (click)="onCancel()">Cancel</button>
+    </div>
+  </form>
+</div>
